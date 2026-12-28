@@ -43,7 +43,7 @@ class TestTargets(unittest.TestCase):
                             for v in w.values()))
 
     def test_gates_block_weak_names(self):
-        signals = {"A-USD": self.sig(0.05),                 # score low
+        signals = {"A-USD": self.sig(0.05, r6=0.002),       # score+6h low
                    "B-USD": self.sig(0.9, r6=-0.01),        # 6h negative
                    "C-USD": self.sig(0.9, r24=-0.05)}       # 24h collapse
         self.assertEqual(bot.target_weights(signals), {})
