@@ -140,6 +140,17 @@ def target_weights(signals, gross_cap=GROSS_CAP):
              and v["r24"] > R24_FLOOR]
     picks.sort(key=lambda kv: -kv[1])
     picks = picks[:TOP_K]
+    if not picks:
+        # Leader sleeve: a single clear relative-strength leader (strong
+        # 6h leg, 24h not collapsing, positive score) earns a half-size
+        # position even below the full-basket threshold, so a one-coin
+        # momentum regime is not watched from flat.
+        leaders = [(s, v) for s, v in signals.items()
+                   if v and v["score"] > 0 and v["r6"] > 0.008
+                   and v["r24"] > -0.005]
+        if leaders:
+            s, v = max(leaders, key=lambda kv: kv[1]["score"])
+            return {s: min(SYMBOL_CAP, gross_cap * 0.5)}
     total = sum(v for _, v in picks)
     if total <= 0:
         return {}

@@ -90,3 +90,16 @@ class TestRevision(unittest.TestCase):
         w = bot.target_weights({"A-USD": sig, "B-USD": dict(sig)},
                                gross_cap=0.2)
         self.assertLessEqual(sum(w.values()), 0.2 + 1e-9)
+
+class TestLeaderSleeve(unittest.TestCase):
+    def test_single_leader_half_size(self):
+        sig = {"score": 0.045, "r6": 0.0113, "r24": -0.0018,
+               "r72": -0.0135, "price": 800.0, "vol": 0.004}
+        w = bot.target_weights({"ZEC-USD": sig})
+        self.assertIn("ZEC-USD", w)
+        self.assertLessEqual(w["ZEC-USD"], bot.SYMBOL_CAP)
+
+    def test_weak_leader_stays_flat(self):
+        sig = {"score": 0.045, "r6": 0.003, "r24": -0.0018,
+               "r72": -0.0135, "price": 800.0, "vol": 0.004}
+        self.assertEqual(bot.target_weights({"ZEC-USD": sig}), {})
