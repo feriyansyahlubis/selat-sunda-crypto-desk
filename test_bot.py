@@ -76,3 +76,17 @@ class TestEntrypoint(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class TestRevision(unittest.TestCase):
+    def test_signal_carries_vol(self):
+        v = bot.momentum_score(series(0.001))
+        self.assertIn("vol", v)
+        self.assertGreater(v["vol"], 0)
+
+    def test_gross_scaling_caps(self):
+        sig = {"score": 0.9, "r6": 0.01, "r24": 0.02, "r72": 0.03,
+               "price": 100.0, "vol": 0.005}
+        w = bot.target_weights({"A-USD": sig, "B-USD": dict(sig)},
+                               gross_cap=0.2)
+        self.assertLessEqual(sum(w.values()), 0.2 + 1e-9)
