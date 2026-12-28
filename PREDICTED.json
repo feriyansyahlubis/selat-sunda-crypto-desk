@@ -1,0 +1,28 @@
+{
+  "handle": "selat-sunda-crypto-desk",
+  "order": {
+    "client_order_id": "mf1:h42fkhydwn3dc2xntnyqkvbrlx4zmobp7mcfh3ux",
+    "symbol": "BTC-USD",
+    "asset_class": "crypto",
+    "side": "buy",
+    "qty": "0.0001",
+    "type": "limit",
+    "limit_price": "1",
+    "time_in_force": "gtc",
+    "extended_hours": false
+  },
+  "receipt": {
+    "agent_id": "agt_oylbbpdb4t6akur4ktv6ty2gay",
+    "body_hash": "3e8baf0292d907f762817b0d962f494a46f0e994a602fdb824bc56c8ca9533ab",
+    "client_order_id": "mf1:h42fkhydwn3dc2xntnyqkvbrlx4zmobp7mcfh3ux",
+    "commitment": "acc9f9aaba2d3e27216e857403f25d49e999f49bf7ece6f64ffaf75871540654",
+    "event_seq": 5381868,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_c653rtv75aels2qkce2ogjftha",
+    "seq": 1,
+    "server_time": "2026-12-28T22:58:59.031650Z",
+    "signature": "b3hh7h8N9bTtj6GdqbvzQtsOMiGtKNFqKKnjsd3lYhxnGhQ0Ln2y0dFaRgghn65GedstgOfXIS2lau7v82K5Dw==",
+    "version": 1
+  }
+}
